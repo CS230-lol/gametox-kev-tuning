@@ -1,0 +1,49 @@
+{
+  "question": {
+    "toxic": {
+      "type": "noul",
+      "instructions": "Is this World of Tanks in-game chat message toxic?",
+      "criteria": {
+        "true": "Toxic: insults or flaming, other offensive language, hate or harassment, threats, or extremism",
+        "false": "Non-toxic: normal, neutral or positive game communication"
+      }
+    }
+  },
+  "toxic_classes": {
+    "1": "insults and flaming",
+    "2": "other offensive",
+    "3": "hate and harassment",
+    "4": "threats",
+    "5": "extremism"
+  },
+  "seed": 42,
+  "train_dedupe": {
+    "rows": 42959,
+    "records": 28100,
+    "exact_duplicates_dropped": 14729,
+    "conflicting_messages": 248,
+    "tied_messages_dropped": 116
+  },
+  "files": {
+    "train": {
+      "records": 28100,
+      "toxic": 6798,
+      "non_toxic": 21302
+    },
+    "calibration": {
+      "records": 2684,
+      "toxic": 508,
+      "non_toxic": 2176
+    },
+    "development": {
+      "records": 2683,
+      "toxic": 510,
+      "non_toxic": 2173
+    },
+    "test": {
+      "records": 5375,
+      "toxic": 1024,
+      "non_toxic": 4351
+    }
+  }
+}

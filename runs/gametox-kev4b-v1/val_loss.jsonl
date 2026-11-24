@@ -1,0 +1,17 @@
+{"loss": 0.4434752931683354, "accuracy": 0.8538948937756243, "questions": 2683, "step": 0, "epoch": 0.0, "seconds": 21.3}
+{"loss": 0.3481378316355783, "accuracy": 0.9004845322400298, "questions": 2683, "step": 250, "epoch": 0.066445, "seconds": 20.1}
+{"loss": 0.29012508218372374, "accuracy": 0.9168840849795006, "questions": 2683, "step": 500, "epoch": 0.13289, "seconds": 20.0}
+{"loss": 0.2501048188208307, "accuracy": 0.9191203876257921, "questions": 2683, "step": 750, "epoch": 0.199336, "seconds": 20.0}
+{"loss": 0.2190020180198333, "accuracy": 0.9228475587029444, "questions": 2683, "step": 1000, "epoch": 0.265781, "seconds": 20.0}
+{"loss": 0.2516081139670423, "accuracy": 0.9243384271338054, "questions": 2683, "step": 1250, "epoch": 0.332226, "seconds": 20.0}
+{"loss": 0.22711557325338816, "accuracy": 0.9221021244875139, "questions": 2683, "step": 1500, "epoch": 0.398671, "seconds": 20.0}
+{"loss": 0.23188688532668686, "accuracy": 0.9239657100260902, "questions": 2683, "step": 1750, "epoch": 0.465116, "seconds": 20.0}
+{"loss": 0.23632580281332993, "accuracy": 0.9232202758106597, "questions": 2683, "step": 2000, "epoch": 0.531561, "seconds": 20.0}
+{"loss": 0.23598500029283287, "accuracy": 0.9232202758106597, "questions": 2683, "step": 2250, "epoch": 0.598007, "seconds": 20.0}
+{"loss": 0.2359978970396827, "accuracy": 0.9280655982109579, "questions": 2683, "step": 2500, "epoch": 0.664452, "seconds": 20.0}
+{"loss": 0.24863234882418295, "accuracy": 0.9291837495341037, "questions": 2683, "step": 2750, "epoch": 0.730897, "seconds": 20.0}
+{"loss": 0.2320350578480528, "accuracy": 0.9239657100260902, "questions": 2683, "step": 3000, "epoch": 0.797342, "seconds": 20.0}
+{"loss": 0.24345963453275363, "accuracy": 0.9258292955646664, "questions": 2683, "step": 3250, "epoch": 0.863787, "seconds": 20.0}
+{"loss": 0.2314707550546788, "accuracy": 0.9258292955646664, "questions": 2683, "step": 3500, "epoch": 0.930233, "seconds": 20.0}
+{"loss": 0.2290569801669042, "accuracy": 0.9258292955646664, "questions": 2683, "step": 3750, "epoch": 0.996678, "seconds": 20.0}
+{"loss": 0.2292012845070266, "accuracy": 0.9258292955646664, "questions": 2683, "step": 3763, "epoch": 1.0, "seconds": 20.0}

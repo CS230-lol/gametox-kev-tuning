@@ -1,0 +1,112 @@
+diff --git a/kev/train.py b/kev/train.py
+index 15c8cde..401c736 100644
+--- a/kev/train.py
++++ b/kev/train.py
+@@ -352,6 +352,7 @@ def batch_loss(model, a, batch, dev, anchors, anchor_sources, autocast):
+         ce = sum(question_loss(z.float(), q, dev, a.ord_w, a.label_smoothing, a.brier_w, a.focal_gamma)
+                  for z, q in zip(logits, v.rec["questions"])) / len(logits) * v.share
+         terms["ce"] += ce.item(); loss = loss + ce
++        terms[f"ce/{v.source}"] += ce.item(); terms[f"n/{v.source}"] += v.share   # GameTox patch: per-source loss for train_loss.jsonl
+         if anchors and v.request_id in anchors and (anchor_sources is None or v.source in anchor_sources):
+             kls = [t for t in (anchor_loss(z.float(), q, anchors[v.request_id].get(q["qid"]), dev) for z, q in zip(logits, v.rec["questions"])) if t is not None]
+             if kls:
+@@ -365,6 +366,25 @@ def batch_loss(model, a, batch, dev, anchors, anchor_sources, autocast):
+     return loss, terms
+ 
+ 
++def validation_loss(model, tok, a, records, dev, autocast):
++    """GameTox patch: mean question cross-entropy and accuracy on labelled records, as trained (raw logits, no
++    augmentation), without gradients."""
++    c = training_context(a.max_state)
++    total = correct = n = 0
++    model.eval()
++    with torch.no_grad():
++        for i in range(0, len(records), a.eval_batch):
++            recs = [materialize(r) for r in records[i:i + a.eval_batch]]
++            encs = [model.encode(tok, rec, strict=True, max_state=c["max_state"], max_branch=c["max_branch"]) for rec in recs]
++            with autocast:
++                logits_b = model.forward_batch(encs, a.shared_prefix)
++            for rec, logits in zip(recs, logits_b):
++                for z, q in zip(logits, rec["questions"]):
++                    total += question_loss(z.float(), q, dev, 0.0).item(); correct += int(int(z.argmax()) == q["label"]); n += 1
++    model.train()
++    return {"loss": total / n, "accuracy": correct / n, "questions": n}
++
++
+ # --- run --------------------------------------------------------------------------------------------------------------
+ 
+ def parse_args():
+@@ -436,6 +456,10 @@ def parse_args():
+     ap.add_argument("--snapshot_every_steps", type=int, default=0, help="full-weight: also write a snapshot every N optimizer steps")
+     ap.add_argument("--snapshot_dir", default="", help="where snapshots go (default <out>-snapshots; a study trial's are <trial>/snapshots)")
+     ap.add_argument("--seed", type=int, default=0)
++    # GameTox patch: per-step training loss (<out>/train_loss.jsonl) and validation loss (<out>/val_loss.jsonl)
++    ap.add_argument("--eval_data", default="", help="labelled JSONL scored for validation loss before, during and after training")
++    ap.add_argument("--eval_every_steps", type=int, default=0, help="validation loss every N optimizer steps (0 = only before and after training)")
++    ap.add_argument("--eval_batch", type=int, default=16, help="records per validation forward pass")
+     a = ap.parse_args()
+     if a.shared_prefix is None: a.shared_prefix = a.full_ft
+     if min(a.epochs, a.accum, a.n_per_source, a.lora, a.batch, a.synthetic_repeat) < 1 or not 0 < a.public_frac <= 1:
+@@ -602,6 +626,19 @@ def main():
+         print(f"snapshots after optimizer steps {plan_steps} of {steps} -> {snapshot_root(a)}/step-<N>/checkpoint", flush=True)
+         if position and (missed := snapshots.missed(step)):
+             print(f"!!! snapshot(s) at step(s) {missed} are missing and cannot be written: this run continues from step {step}", flush=True)
++    # GameTox patch: one train_loss.jsonl line per optimizer step, one val_loss.jsonl line per validation pass (flushed as written)
++    eval_records = load_records(a.eval_data, source="eval") if a.eval_data and not rank else []
++    loss_log = (out_dir / "train_loss.jsonl").open("a", encoding="utf-8") if not rank else None
++    val_log = (out_dir / "val_loss.jsonl").open("a", encoding="utf-8") if eval_records else None
++    def log_validation(at_step, epoch):
++        started = time.time()
++        r = validation_loss(model, tok, a, eval_records, dev, autocast)
++        r.update(step=at_step, epoch=round(epoch, 6), seconds=round(time.time() - started, 1))
++        val_log.write(json.dumps(r) + "\n"); val_log.flush()
++        print(f"val step {at_step}: loss {r['loss']:.4f} acc {r['accuracy']:.4f} ({r['seconds']}s, {r['questions']} questions)", flush=True)
++        return time.time() - started
++    if eval_records: log_validation(step, 0.0)
++    step_terms = Counter()
+     model.train(); t0, last, saved_at, stopped = time.time() - elapsed, time.time(), time.time(), False
+     for ep in range(a.epochs):
+         rng.shuffle(reqs)
+@@ -625,11 +662,12 @@ def main():
+             for part in row_passes(batch, a.row_budget, a.shared_prefix):
+                 loss, terms = batch_loss(model, a, part, dev, anchors, anchor_sources, autocast)
+                 (loss / group_records).backward()
+-                run += terms
+-            run["n"] += variants; seen += round(variants); tokens_seen += sum(v.tokens for v in batch)
++                run += terms; step_terms += terms
++            run["n"] += variants; step_terms["n"] += variants; seen += round(variants); tokens_seen += sum(v.tokens for v in batch)
+             peak_mem = max(peak_mem, allocated_bytes(dev))
+             if ends_step:
+                 if not a.full_ft: norm = float(torch.nn.utils.clip_grad_norm_(model.trainable_parameters(), MAX_GRAD_NORM, error_if_nonfinite=True))   # MasterAdamW clips by the global norm itself; both refuse a non-finite norm (a NaN gradient from a finite loss)
++                lrs = [g["lr"] for g in opt.param_groups]   # GameTox patch: the learning rates this step uses
+                 started = time.time(); opt.step(); sync(dev); optimizer_seconds += time.time() - started
+                 grad_norms += [[] for _ in range(ep + 1 - len(grad_norms))]
+                 grad_norms[ep].append(round(opt.grad_norm if a.full_ft else norm, 6))
+@@ -639,6 +677,17 @@ def main():
+                 if step % 10 == 0:
+                     print(f"ep{ep} step {step}/{steps} loss {run['ce']/run['n']:.3f} kl {run['kl']/max(run['kl_n'],1):.3f} anchor {run['anchor']/max(run['anchor_n'],1):.3f} {(time.time()-t0)/seen:.3f}s/rec", flush=True)
+                     run = Counter()
++                if loss_log:   # GameTox patch: this step's loss over its records, split into --data (source "custom") and replay records
++                    n_g = step_terms["n/custom"]; n_r = sum(v for k, v in step_terms.items() if k.startswith("n/") and k != "n/custom")
++                    ce_r = sum(v for k, v in step_terms.items() if k.startswith("ce/") and k != "ce/custom")
++                    loss_log.write(json.dumps({"step": step, "epoch": round(ep + (mb + 1) / len(plan), 6), "loss": step_terms["ce"] / step_terms["n"],
++                                               "loss_gametox": step_terms["ce/custom"] / n_g if n_g else None, "loss_replay": ce_r / n_r if n_r else None,
++                                               "records": round(step_terms["n"], 3), "records_gametox": round(n_g, 3), "lr": lrs[0], "head_lr": lrs[1],
++                                               "grad_norm": grad_norms[ep][-1], "seconds": step_seconds[-1]}) + "\n")
++                    loss_log.flush()
++                step_terms = Counter()
++                if eval_records and a.eval_every_steps and step % a.eval_every_steps == 0 and step != steps:
++                    t0 += log_validation(step, ep + (mb + 1) / len(plan)); last = time.time()   # validation time is not training time
+                 if step == steps: break
+                 if snapshots and snapshots.due(step):
+                     info = {"step": step, "steps": steps, "epoch": round(ep + (mb + 1) / len(plan), 6), "records_seen": round(full_ft.global_sum([seen])[0])}
+@@ -663,6 +712,9 @@ def main():
+     else: model.lm.save_pretrained(a.out)
+     if rank: return
+     backbone_seconds = time.time() - t0 - wall
++    if eval_records: log_validation(step, step / per_epoch)   # GameTox patch: the trained model's validation loss
++    if loss_log: loss_log.close()
++    if val_log: val_log.close()
+     shutil.rmtree(resume_dir, ignore_errors=True)   # the checkpoint supersedes it
+     meta.head, meta.extra = model.head.state_dict(), {"args": vars(a), "suite_sha256": suite_hash, "init_source": init_source}
+     finish_checkpoint(a.out, meta, tok)

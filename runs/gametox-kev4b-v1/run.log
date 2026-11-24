@@ -1,0 +1,1096 @@
+=== 23:51:08 train
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2409.56it/s]
+{
+  "experiment": "gametox-kev4b-v1",
+  "started": "2026-11-08 23:51:11 UTC",
+  "init_from": "jaredpalmer/kev-4b",
+  "init_resolved": "/home/ubuntu/.cache/huggingface/hub/models--jaredpalmer--kev-4b/snapshots/6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+  "architecture (fixed by init_from)": {
+    "base": "Qwen/Qwen3.5-4B-Base",
+    "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+    "lora_rank": 16,
+    "lora_targets": "all",
+    "head_dim": 256,
+    "option_isolation": false,
+    "special_embeddings": false,
+    "weights_dtype": "fp32",
+    "init_temperature": 2.406050072164233
+  },
+  "training": {
+    "epochs": 1,
+    "lr": 2e-05,
+    "head_lr": 2e-05,
+    "batch": 2,
+    "accum": 4,
+    "effective_batch": 8,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "lr_schedule": "OneCycleLR (10% warmup, cosine decay)",
+    "grad_clip_norm": 1.0,
+    "dtype": "bf16 autocast",
+    "gradient_checkpointing": true,
+    "seed": 0,
+    "replay_records": 2000,
+    "replay_suite": "evals/v7/decision-v7",
+    "p_none_pair": 0.25,
+    "loss": "cross-entropy (no focal, smoothing or Brier term)",
+    "max_steps": null
+  },
+  "init_checkpoint_own_args": {
+    "lr": 2e-05,
+    "batch": 2,
+    "accum": 4,
+    "epochs": 1,
+    "checkpointing": 1,
+    "p_none_pair": 0.25
+  },
+  "validation": {
+    "data": "/home/ubuntu/kev_data/development.jsonl",
+    "every_steps": 250,
+    "also": "before the first and after the last step"
+  },
+  "data": {
+    "train": {
+      "path": "/home/ubuntu/kev_data/train.jsonl",
+      "records": 28100,
+      "sha256": "8dc721cbbbcba5a6ddb1679d952fa50c95c6ae9e75b2d6cb7629d7e35182e900"
+    },
+    "calibration": {
+      "path": "/home/ubuntu/kev_data/calibration.jsonl",
+      "records": 2684,
+      "sha256": "94a263575ee60c64e9771e16e2a0d34171b65dba0bdee3c01e046204e29a1597"
+    },
+    "development": {
+      "path": "/home/ubuntu/kev_data/development.jsonl",
+      "records": 2683,
+      "sha256": "63d6622b984bfbe06637e0beec1437e164362133e3239a9a8a2a7b2cb262ae93"
+    },
+    "test": {
+      "path": "/home/ubuntu/kev_data/test.jsonl",
+      "records": 5375,
+      "sha256": "439efc2710f62355ae6da580f697734f098580c9a9807d0c13164a51a0e35c6f"
+    }
+  },
+  "environment": {
+    "kev_commit": "2074cc44256200bb37540103fa4572901faa10f3",
+    "kev_local_changes": "kev/train.py | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++++++--\n 1 file changed, 54 insertions(+), 2 deletions(-)",
+    "python": "3.13.18",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "flash-linear-attention": "0.5.2",
+    "triton": "3.7.1",
+    "causal-conv1d": "1.7.0",
+    "gpu": "NVIDIA L40S",
+    "instance": "g6e.xlarge"
+  },
+  "command": "/home/ubuntu/kev/.venv/bin/python -m kev.train --data /home/ubuntu/kev_data/train.jsonl --init_from jaredpalmer/kev-4b --out /home/ubuntu/runs/gametox-kev4b-v1/checkpoint --device cuda --dtype bf16 --checkpointing 1 --base Qwen/Qwen3.5-4B-Base --lora 16 --head_dim 256 --lora_targets all --option_isolation 0 --special_embeddings 0 --weights_dtype fp32 --epochs 1 --lr 2e-05 --batch 2 --accum 4 --weight_decay 0.01 --seed 0 --p_none_pair 0.25 --eval_data /home/ubuntu/kev_data/development.jsonl --eval_every_steps 250 --base_revision 1001bb4d826a52d1f399e183466143f4da7b741b --suite evals/v7/decision-v7 --replay 2000"
+}
+=== 01:55:15 score fine-tuned model (calibration, development, test, train)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1849.34it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:32,  1.08it/s]Loading weights:  28%|██▊       | 118/426 [00:01<00:01, 157.35it/s]Loading weights:  44%|████▍     | 187/426 [00:01<00:01, 166.35it/s]Loading weights:  55%|█████▍    | 233/426 [00:01<00:01, 173.63it/s]Loading weights:  63%|██████▎   | 269/426 [00:01<00:00, 171.85it/s]Loading weights:  70%|██████▉   | 298/426 [00:02<00:00, 175.93it/s]Loading weights:  76%|███████▌  | 324/426 [00:02<00:00, 179.13it/s]Loading weights:  82%|████████▏ | 348/426 [00:02<00:00, 174.22it/s]Loading weights:  87%|████████▋ | 369/426 [00:02<00:00, 162.67it/s]Loading weights:  93%|█████████▎| 396/426 [00:02<00:00, 183.56it/s]Loading weights:  98%|█████████▊| 418/426 [00:02<00:00, 161.70it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 154.76it/s]
+evaluated 50/2684
+evaluated 100/2684
+evaluated 150/2684
+evaluated 200/2684
+evaluated 250/2684
+evaluated 300/2684
+evaluated 350/2684
+evaluated 400/2684
+evaluated 450/2684
+evaluated 500/2684
+evaluated 550/2684
+evaluated 600/2684
+evaluated 650/2684
+evaluated 700/2684
+evaluated 750/2684
+evaluated 800/2684
+evaluated 850/2684
+evaluated 900/2684
+evaluated 950/2684
+evaluated 1000/2684
+evaluated 1050/2684
+evaluated 1100/2684
+evaluated 1150/2684
+evaluated 1200/2684
+evaluated 1250/2684
+evaluated 1300/2684
+evaluated 1350/2684
+evaluated 1400/2684
+evaluated 1450/2684
+evaluated 1500/2684
+evaluated 1550/2684
+evaluated 1600/2684
+evaluated 1650/2684
+evaluated 1700/2684
+evaluated 1750/2684
+evaluated 1800/2684
+evaluated 1850/2684
+evaluated 1900/2684
+evaluated 1950/2684
+evaluated 2000/2684
+evaluated 2050/2684
+evaluated 2100/2684
+evaluated 2150/2684
+evaluated 2200/2684
+evaluated 2250/2684
+evaluated 2300/2684
+evaluated 2350/2684
+evaluated 2400/2684
+evaluated 2450/2684
+evaluated 2500/2684
+evaluated 2550/2684
+evaluated 2600/2684
+evaluated 2650/2684
+temperature 1.516: calibration NLL 0.2372 -> 0.2088
+calibration: 2684 records in 144.8s; raw acc 0.9232488822652757, calibrated 0.9232488822652757
+evaluated 50/2683
+evaluated 100/2683
+evaluated 150/2683
+evaluated 200/2683
+evaluated 250/2683
+evaluated 300/2683
+evaluated 350/2683
+evaluated 400/2683
+evaluated 450/2683
+evaluated 500/2683
+evaluated 550/2683
+evaluated 600/2683
+evaluated 650/2683
+evaluated 700/2683
+evaluated 750/2683
+evaluated 800/2683
+evaluated 850/2683
+evaluated 900/2683
+evaluated 950/2683
+evaluated 1000/2683
+evaluated 1050/2683
+evaluated 1100/2683
+evaluated 1150/2683
+evaluated 1200/2683
+evaluated 1250/2683
+evaluated 1300/2683
+evaluated 1350/2683
+evaluated 1400/2683
+evaluated 1450/2683
+evaluated 1500/2683
+evaluated 1550/2683
+evaluated 1600/2683
+evaluated 1650/2683
+evaluated 1700/2683
+evaluated 1750/2683
+evaluated 1800/2683
+evaluated 1850/2683
+evaluated 1900/2683
+evaluated 1950/2683
+evaluated 2000/2683
+evaluated 2050/2683
+evaluated 2100/2683
+evaluated 2150/2683
+evaluated 2200/2683
+evaluated 2250/2683
+evaluated 2300/2683
+evaluated 2350/2683
+evaluated 2400/2683
+evaluated 2450/2683
+evaluated 2500/2683
+evaluated 2550/2683
+evaluated 2600/2683
+evaluated 2650/2683
+development: 2683 records in 145.0s; raw acc 0.9258292955646664, calibrated 0.9258292955646664
+evaluated 50/5375
+evaluated 100/5375
+evaluated 150/5375
+evaluated 200/5375
+evaluated 250/5375
+evaluated 300/5375
+evaluated 350/5375
+evaluated 400/5375
+evaluated 450/5375
+evaluated 500/5375
+evaluated 550/5375
+evaluated 600/5375
+evaluated 650/5375
+evaluated 700/5375
+evaluated 750/5375
+evaluated 800/5375
+evaluated 850/5375
+evaluated 900/5375
+evaluated 950/5375
+evaluated 1000/5375
+evaluated 1050/5375
+evaluated 1100/5375
+evaluated 1150/5375
+evaluated 1200/5375
+evaluated 1250/5375
+evaluated 1300/5375
+evaluated 1350/5375
+evaluated 1400/5375
+evaluated 1450/5375
+evaluated 1500/5375
+evaluated 1550/5375
+evaluated 1600/5375
+evaluated 1650/5375
+evaluated 1700/5375
+evaluated 1750/5375
+evaluated 1800/5375
+evaluated 1850/5375
+evaluated 1900/5375
+evaluated 1950/5375
+evaluated 2000/5375
+evaluated 2050/5375
+evaluated 2100/5375
+evaluated 2150/5375
+evaluated 2200/5375
+evaluated 2250/5375
+evaluated 2300/5375
+evaluated 2350/5375
+evaluated 2400/5375
+evaluated 2450/5375
+evaluated 2500/5375
+evaluated 2550/5375
+evaluated 2600/5375
+evaluated 2650/5375
+evaluated 2700/5375
+evaluated 2750/5375
+evaluated 2800/5375
+evaluated 2850/5375
+evaluated 2900/5375
+evaluated 2950/5375
+evaluated 3000/5375
+evaluated 3050/5375
+evaluated 3100/5375
+evaluated 3150/5375
+evaluated 3200/5375
+evaluated 3250/5375
+evaluated 3300/5375
+evaluated 3350/5375
+evaluated 3400/5375
+evaluated 3450/5375
+evaluated 3500/5375
+evaluated 3550/5375
+evaluated 3600/5375
+evaluated 3650/5375
+evaluated 3700/5375
+evaluated 3750/5375
+evaluated 3800/5375
+evaluated 3850/5375
+evaluated 3900/5375
+evaluated 3950/5375
+evaluated 4000/5375
+evaluated 4050/5375
+evaluated 4100/5375
+evaluated 4150/5375
+evaluated 4200/5375
+evaluated 4250/5375
+evaluated 4300/5375
+evaluated 4350/5375
+evaluated 4400/5375
+evaluated 4450/5375
+evaluated 4500/5375
+evaluated 4550/5375
+evaluated 4600/5375
+evaluated 4650/5375
+evaluated 4700/5375
+evaluated 4750/5375
+evaluated 4800/5375
+evaluated 4850/5375
+evaluated 4900/5375
+evaluated 4950/5375
+evaluated 5000/5375
+evaluated 5050/5375
+evaluated 5100/5375
+evaluated 5150/5375
+evaluated 5200/5375
+evaluated 5250/5375
+evaluated 5300/5375
+evaluated 5350/5375
+test: 5375 records in 288.9s; raw acc 0.9283720930232559, calibrated 0.9283720930232559
+evaluated 50/28100
+evaluated 100/28100
+evaluated 150/28100
+evaluated 200/28100
+evaluated 250/28100
+evaluated 300/28100
+evaluated 350/28100
+evaluated 400/28100
+evaluated 450/28100
+evaluated 500/28100
+evaluated 550/28100
+evaluated 600/28100
+evaluated 650/28100
+evaluated 700/28100
+evaluated 750/28100
+evaluated 800/28100
+evaluated 850/28100
+evaluated 900/28100
+evaluated 950/28100
+evaluated 1000/28100
+evaluated 1050/28100
+evaluated 1100/28100
+evaluated 1150/28100
+evaluated 1200/28100
+evaluated 1250/28100
+evaluated 1300/28100
+evaluated 1350/28100
+evaluated 1400/28100
+evaluated 1450/28100
+evaluated 1500/28100
+evaluated 1550/28100
+evaluated 1600/28100
+evaluated 1650/28100
+evaluated 1700/28100
+evaluated 1750/28100
+evaluated 1800/28100
+evaluated 1850/28100
+evaluated 1900/28100
+evaluated 1950/28100
+evaluated 2000/28100
+evaluated 2050/28100
+evaluated 2100/28100
+evaluated 2150/28100
+evaluated 2200/28100
+evaluated 2250/28100
+evaluated 2300/28100
+evaluated 2350/28100
+evaluated 2400/28100
+evaluated 2450/28100
+evaluated 2500/28100
+evaluated 2550/28100
+evaluated 2600/28100
+evaluated 2650/28100
+evaluated 2700/28100
+evaluated 2750/28100
+evaluated 2800/28100
+evaluated 2850/28100
+evaluated 2900/28100
+evaluated 2950/28100
+evaluated 3000/28100
+evaluated 3050/28100
+evaluated 3100/28100
+evaluated 3150/28100
+evaluated 3200/28100
+evaluated 3250/28100
+evaluated 3300/28100
+evaluated 3350/28100
+evaluated 3400/28100
+evaluated 3450/28100
+evaluated 3500/28100
+evaluated 3550/28100
+evaluated 3600/28100
+evaluated 3650/28100
+evaluated 3700/28100
+evaluated 3750/28100
+evaluated 3800/28100
+evaluated 3850/28100
+evaluated 3900/28100
+evaluated 3950/28100
+evaluated 4000/28100
+evaluated 4050/28100
+evaluated 4100/28100
+evaluated 4150/28100
+evaluated 4200/28100
+evaluated 4250/28100
+evaluated 4300/28100
+evaluated 4350/28100
+evaluated 4400/28100
+evaluated 4450/28100
+evaluated 4500/28100
+evaluated 4550/28100
+evaluated 4600/28100
+evaluated 4650/28100
+evaluated 4700/28100
+evaluated 4750/28100
+evaluated 4800/28100
+evaluated 4850/28100
+evaluated 4900/28100
+evaluated 4950/28100
+evaluated 5000/28100
+evaluated 5050/28100
+evaluated 5100/28100
+evaluated 5150/28100
+evaluated 5200/28100
+evaluated 5250/28100
+evaluated 5300/28100
+evaluated 5350/28100
+evaluated 5400/28100
+evaluated 5450/28100
+evaluated 5500/28100
+evaluated 5550/28100
+evaluated 5600/28100
+evaluated 5650/28100
+evaluated 5700/28100
+evaluated 5750/28100
+evaluated 5800/28100
+evaluated 5850/28100
+evaluated 5900/28100
+evaluated 5950/28100
+evaluated 6000/28100
+evaluated 6050/28100
+evaluated 6100/28100
+evaluated 6150/28100
+evaluated 6200/28100
+evaluated 6250/28100
+evaluated 6300/28100
+evaluated 6350/28100
+evaluated 6400/28100
+evaluated 6450/28100
+evaluated 6500/28100
+evaluated 6550/28100
+evaluated 6600/28100
+evaluated 6650/28100
+evaluated 6700/28100
+evaluated 6750/28100
+evaluated 6800/28100
+evaluated 6850/28100
+evaluated 6900/28100
+evaluated 6950/28100
+evaluated 7000/28100
+evaluated 7050/28100
+evaluated 7100/28100
+evaluated 7150/28100
+evaluated 7200/28100
+evaluated 7250/28100
+evaluated 7300/28100
+evaluated 7350/28100
+evaluated 7400/28100
+evaluated 7450/28100
+evaluated 7500/28100
+evaluated 7550/28100
+evaluated 7600/28100
+evaluated 7650/28100
+evaluated 7700/28100
+evaluated 7750/28100
+evaluated 7800/28100
+evaluated 7850/28100
+evaluated 7900/28100
+evaluated 7950/28100
+evaluated 8000/28100
+evaluated 8050/28100
+evaluated 8100/28100
+evaluated 8150/28100
+evaluated 8200/28100
+evaluated 8250/28100
+evaluated 8300/28100
+evaluated 8350/28100
+evaluated 8400/28100
+evaluated 8450/28100
+evaluated 8500/28100
+evaluated 8550/28100
+evaluated 8600/28100
+evaluated 8650/28100
+evaluated 8700/28100
+evaluated 8750/28100
+evaluated 8800/28100
+evaluated 8850/28100
+evaluated 8900/28100
+evaluated 8950/28100
+evaluated 9000/28100
+evaluated 9050/28100
+evaluated 9100/28100
+evaluated 9150/28100
+evaluated 9200/28100
+evaluated 9250/28100
+evaluated 9300/28100
+evaluated 9350/28100
+evaluated 9400/28100
+evaluated 9450/28100
+evaluated 9500/28100
+evaluated 9550/28100
+evaluated 9600/28100
+evaluated 9650/28100
+evaluated 9700/28100
+evaluated 9750/28100
+evaluated 9800/28100
+evaluated 9850/28100
+evaluated 9900/28100
+evaluated 9950/28100
+evaluated 10000/28100
+evaluated 10050/28100
+evaluated 10100/28100
+evaluated 10150/28100
+evaluated 10200/28100
+evaluated 10250/28100
+evaluated 10300/28100
+evaluated 10350/28100
+evaluated 10400/28100
+evaluated 10450/28100
+evaluated 10500/28100
+evaluated 10550/28100
+evaluated 10600/28100
+evaluated 10650/28100
+evaluated 10700/28100
+evaluated 10750/28100
+evaluated 10800/28100
+evaluated 10850/28100
+evaluated 10900/28100
+evaluated 10950/28100
+evaluated 11000/28100
+evaluated 11050/28100
+evaluated 11100/28100
+evaluated 11150/28100
+evaluated 11200/28100
+evaluated 11250/28100
+evaluated 11300/28100
+evaluated 11350/28100
+evaluated 11400/28100
+evaluated 11450/28100
+evaluated 11500/28100
+evaluated 11550/28100
+evaluated 11600/28100
+evaluated 11650/28100
+evaluated 11700/28100
+evaluated 11750/28100
+evaluated 11800/28100
+evaluated 11850/28100
+evaluated 11900/28100
+evaluated 11950/28100
+evaluated 12000/28100
+evaluated 12050/28100
+evaluated 12100/28100
+evaluated 12150/28100
+evaluated 12200/28100
+evaluated 12250/28100
+evaluated 12300/28100
+evaluated 12350/28100
+evaluated 12400/28100
+evaluated 12450/28100
+evaluated 12500/28100
+evaluated 12550/28100
+evaluated 12600/28100
+evaluated 12650/28100
+evaluated 12700/28100
+evaluated 12750/28100
+evaluated 12800/28100
+evaluated 12850/28100
+evaluated 12900/28100
+evaluated 12950/28100
+evaluated 13000/28100
+evaluated 13050/28100
+evaluated 13100/28100
+evaluated 13150/28100
+evaluated 13200/28100
+evaluated 13250/28100
+evaluated 13300/28100
+evaluated 13350/28100
+evaluated 13400/28100
+evaluated 13450/28100
+evaluated 13500/28100
+evaluated 13550/28100
+evaluated 13600/28100
+evaluated 13650/28100
+evaluated 13700/28100
+evaluated 13750/28100
+evaluated 13800/28100
+evaluated 13850/28100
+evaluated 13900/28100
+evaluated 13950/28100
+evaluated 14000/28100
+evaluated 14050/28100
+evaluated 14100/28100
+evaluated 14150/28100
+evaluated 14200/28100
+evaluated 14250/28100
+evaluated 14300/28100
+evaluated 14350/28100
+evaluated 14400/28100
+evaluated 14450/28100
+evaluated 14500/28100
+evaluated 14550/28100
+evaluated 14600/28100
+evaluated 14650/28100
+evaluated 14700/28100
+evaluated 14750/28100
+evaluated 14800/28100
+evaluated 14850/28100
+evaluated 14900/28100
+evaluated 14950/28100
+evaluated 15000/28100
+evaluated 15050/28100
+evaluated 15100/28100
+evaluated 15150/28100
+evaluated 15200/28100
+evaluated 15250/28100
+evaluated 15300/28100
+evaluated 15350/28100
+evaluated 15400/28100
+evaluated 15450/28100
+evaluated 15500/28100
+evaluated 15550/28100
+evaluated 15600/28100
+evaluated 15650/28100
+evaluated 15700/28100
+evaluated 15750/28100
+evaluated 15800/28100
+evaluated 15850/28100
+evaluated 15900/28100
+evaluated 15950/28100
+evaluated 16000/28100
+evaluated 16050/28100
+evaluated 16100/28100
+evaluated 16150/28100
+evaluated 16200/28100
+evaluated 16250/28100
+evaluated 16300/28100
+evaluated 16350/28100
+evaluated 16400/28100
+evaluated 16450/28100
+evaluated 16500/28100
+evaluated 16550/28100
+evaluated 16600/28100
+evaluated 16650/28100
+evaluated 16700/28100
+evaluated 16750/28100
+evaluated 16800/28100
+evaluated 16850/28100
+evaluated 16900/28100
+evaluated 16950/28100
+evaluated 17000/28100
+evaluated 17050/28100
+evaluated 17100/28100
+evaluated 17150/28100
+evaluated 17200/28100
+evaluated 17250/28100
+evaluated 17300/28100
+evaluated 17350/28100
+evaluated 17400/28100
+evaluated 17450/28100
+evaluated 17500/28100
+evaluated 17550/28100
+evaluated 17600/28100
+evaluated 17650/28100
+evaluated 17700/28100
+evaluated 17750/28100
+evaluated 17800/28100
+evaluated 17850/28100
+evaluated 17900/28100
+evaluated 17950/28100
+evaluated 18000/28100
+evaluated 18050/28100
+evaluated 18100/28100
+evaluated 18150/28100
+evaluated 18200/28100
+evaluated 18250/28100
+evaluated 18300/28100
+evaluated 18350/28100
+evaluated 18400/28100
+evaluated 18450/28100
+evaluated 18500/28100
+evaluated 18550/28100
+evaluated 18600/28100
+evaluated 18650/28100
+evaluated 18700/28100
+evaluated 18750/28100
+evaluated 18800/28100
+evaluated 18850/28100
+evaluated 18900/28100
+evaluated 18950/28100
+evaluated 19000/28100
+evaluated 19050/28100
+evaluated 19100/28100
+evaluated 19150/28100
+evaluated 19200/28100
+evaluated 19250/28100
+evaluated 19300/28100
+evaluated 19350/28100
+evaluated 19400/28100
+evaluated 19450/28100
+evaluated 19500/28100
+evaluated 19550/28100
+evaluated 19600/28100
+evaluated 19650/28100
+evaluated 19700/28100
+evaluated 19750/28100
+evaluated 19800/28100
+evaluated 19850/28100
+evaluated 19900/28100
+evaluated 19950/28100
+evaluated 20000/28100
+evaluated 20050/28100
+evaluated 20100/28100
+evaluated 20150/28100
+evaluated 20200/28100
+evaluated 20250/28100
+evaluated 20300/28100
+evaluated 20350/28100
+evaluated 20400/28100
+evaluated 20450/28100
+evaluated 20500/28100
+evaluated 20550/28100
+evaluated 20600/28100
+evaluated 20650/28100
+evaluated 20700/28100
+evaluated 20750/28100
+evaluated 20800/28100
+evaluated 20850/28100
+evaluated 20900/28100
+evaluated 20950/28100
+evaluated 21000/28100
+evaluated 21050/28100
+evaluated 21100/28100
+evaluated 21150/28100
+evaluated 21200/28100
+evaluated 21250/28100
+evaluated 21300/28100
+evaluated 21350/28100
+evaluated 21400/28100
+evaluated 21450/28100
+evaluated 21500/28100
+evaluated 21550/28100
+evaluated 21600/28100
+evaluated 21650/28100
+evaluated 21700/28100
+evaluated 21750/28100
+evaluated 21800/28100
+evaluated 21850/28100
+evaluated 21900/28100
+evaluated 21950/28100
+evaluated 22000/28100
+evaluated 22050/28100
+evaluated 22100/28100
+evaluated 22150/28100
+evaluated 22200/28100
+evaluated 22250/28100
+evaluated 22300/28100
+evaluated 22350/28100
+evaluated 22400/28100
+evaluated 22450/28100
+evaluated 22500/28100
+evaluated 22550/28100
+evaluated 22600/28100
+evaluated 22650/28100
+evaluated 22700/28100
+evaluated 22750/28100
+evaluated 22800/28100
+evaluated 22850/28100
+evaluated 22900/28100
+evaluated 22950/28100
+evaluated 23000/28100
+evaluated 23050/28100
+evaluated 23100/28100
+evaluated 23150/28100
+evaluated 23200/28100
+evaluated 23250/28100
+evaluated 23300/28100
+evaluated 23350/28100
+evaluated 23400/28100
+evaluated 23450/28100
+evaluated 23500/28100
+evaluated 23550/28100
+evaluated 23600/28100
+evaluated 23650/28100
+evaluated 23700/28100
+evaluated 23750/28100
+evaluated 23800/28100
+evaluated 23850/28100
+evaluated 23900/28100
+evaluated 23950/28100
+evaluated 24000/28100
+evaluated 24050/28100
+evaluated 24100/28100
+evaluated 24150/28100
+evaluated 24200/28100
+evaluated 24250/28100
+evaluated 24300/28100
+evaluated 24350/28100
+evaluated 24400/28100
+evaluated 24450/28100
+evaluated 24500/28100
+evaluated 24550/28100
+evaluated 24600/28100
+evaluated 24650/28100
+evaluated 24700/28100
+evaluated 24750/28100
+evaluated 24800/28100
+evaluated 24850/28100
+evaluated 24900/28100
+evaluated 24950/28100
+evaluated 25000/28100
+evaluated 25050/28100
+evaluated 25100/28100
+evaluated 25150/28100
+evaluated 25200/28100
+evaluated 25250/28100
+evaluated 25300/28100
+evaluated 25350/28100
+evaluated 25400/28100
+evaluated 25450/28100
+evaluated 25500/28100
+evaluated 25550/28100
+evaluated 25600/28100
+evaluated 25650/28100
+evaluated 25700/28100
+evaluated 25750/28100
+evaluated 25800/28100
+evaluated 25850/28100
+evaluated 25900/28100
+evaluated 25950/28100
+evaluated 26000/28100
+evaluated 26050/28100
+evaluated 26100/28100
+evaluated 26150/28100
+evaluated 26200/28100
+evaluated 26250/28100
+evaluated 26300/28100
+evaluated 26350/28100
+evaluated 26400/28100
+evaluated 26450/28100
+evaluated 26500/28100
+evaluated 26550/28100
+evaluated 26600/28100
+evaluated 26650/28100
+evaluated 26700/28100
+evaluated 26750/28100
+evaluated 26800/28100
+evaluated 26850/28100
+evaluated 26900/28100
+evaluated 26950/28100
+evaluated 27000/28100
+evaluated 27050/28100
+evaluated 27100/28100
+evaluated 27150/28100
+evaluated 27200/28100
+evaluated 27250/28100
+evaluated 27300/28100
+evaluated 27350/28100
+evaluated 27400/28100
+evaluated 27450/28100
+evaluated 27500/28100
+evaluated 27550/28100
+evaluated 27600/28100
+evaluated 27650/28100
+evaluated 27700/28100
+evaluated 27750/28100
+evaluated 27800/28100
+evaluated 27850/28100
+evaluated 27900/28100
+evaluated 27950/28100
+evaluated 28000/28100
+evaluated 28050/28100
+evaluated 28100/28100
+train: 28100 records in 1526.1s; raw acc 0.9269039145907473, calibrated 0.9269039145907473
+wrote temperature 1.516 into /home/ubuntu/runs/gametox-kev4b-v1/checkpoint
+=== 02:30:38 score baseline jaredpalmer/kev-4b (calibration, development, test)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2375.65it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1897.45it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:01<09:13,  1.30s/it]Loading weights:  44%|████▎     | 186/426 [00:01<00:01, 182.64it/s]Loading weights:  68%|██████▊   | 290/426 [00:01<00:00, 187.93it/s]Loading weights:  84%|████████▎ | 356/426 [00:02<00:00, 184.05it/s]Loading weights:  95%|█████████▍| 403/426 [00:02<00:00, 179.88it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 155.69it/s]
+evaluated 50/2684
+evaluated 100/2684
+evaluated 150/2684
+evaluated 200/2684
+evaluated 250/2684
+evaluated 300/2684
+evaluated 350/2684
+evaluated 400/2684
+evaluated 450/2684
+evaluated 500/2684
+evaluated 550/2684
+evaluated 600/2684
+evaluated 650/2684
+evaluated 700/2684
+evaluated 750/2684
+evaluated 800/2684
+evaluated 850/2684
+evaluated 900/2684
+evaluated 950/2684
+evaluated 1000/2684
+evaluated 1050/2684
+evaluated 1100/2684
+evaluated 1150/2684
+evaluated 1200/2684
+evaluated 1250/2684
+evaluated 1300/2684
+evaluated 1350/2684
+evaluated 1400/2684
+evaluated 1450/2684
+evaluated 1500/2684
+evaluated 1550/2684
+evaluated 1600/2684
+evaluated 1650/2684
+evaluated 1700/2684
+evaluated 1750/2684
+evaluated 1800/2684
+evaluated 1850/2684
+evaluated 1900/2684
+evaluated 1950/2684
+evaluated 2000/2684
+evaluated 2050/2684
+evaluated 2100/2684
+evaluated 2150/2684
+evaluated 2200/2684
+evaluated 2250/2684
+evaluated 2300/2684
+evaluated 2350/2684
+evaluated 2400/2684
+evaluated 2450/2684
+evaluated 2500/2684
+evaluated 2550/2684
+evaluated 2600/2684
+evaluated 2650/2684
+temperature 1.464: calibration NLL 0.4631 -> 0.4432
+calibration: 2684 records in 146.3s; raw acc 0.8450074515648286, calibrated 0.8450074515648286
+evaluated 50/2683
+evaluated 100/2683
+evaluated 150/2683
+evaluated 200/2683
+evaluated 250/2683
+evaluated 300/2683
+evaluated 350/2683
+evaluated 400/2683
+evaluated 450/2683
+evaluated 500/2683
+evaluated 550/2683
+evaluated 600/2683
+evaluated 650/2683
+evaluated 700/2683
+evaluated 750/2683
+evaluated 800/2683
+evaluated 850/2683
+evaluated 900/2683
+evaluated 950/2683
+evaluated 1000/2683
+evaluated 1050/2683
+evaluated 1100/2683
+evaluated 1150/2683
+evaluated 1200/2683
+evaluated 1250/2683
+evaluated 1300/2683
+evaluated 1350/2683
+evaluated 1400/2683
+evaluated 1450/2683
+evaluated 1500/2683
+evaluated 1550/2683
+evaluated 1600/2683
+evaluated 1650/2683
+evaluated 1700/2683
+evaluated 1750/2683
+evaluated 1800/2683
+evaluated 1850/2683
+evaluated 1900/2683
+evaluated 1950/2683
+evaluated 2000/2683
+evaluated 2050/2683
+evaluated 2100/2683
+evaluated 2150/2683
+evaluated 2200/2683
+evaluated 2250/2683
+evaluated 2300/2683
+evaluated 2350/2683
+evaluated 2400/2683
+evaluated 2450/2683
+evaluated 2500/2683
+evaluated 2550/2683
+evaluated 2600/2683
+evaluated 2650/2683
+development: 2683 records in 145.9s; raw acc 0.8535221766679091, calibrated 0.8535221766679091
+evaluated 50/5375
+evaluated 100/5375
+evaluated 150/5375
+evaluated 200/5375
+evaluated 250/5375
+evaluated 300/5375
+evaluated 350/5375
+evaluated 400/5375
+evaluated 450/5375
+evaluated 500/5375
+evaluated 550/5375
+evaluated 600/5375
+evaluated 650/5375
+evaluated 700/5375
+evaluated 750/5375
+evaluated 800/5375
+evaluated 850/5375
+evaluated 900/5375
+evaluated 950/5375
+evaluated 1000/5375
+evaluated 1050/5375
+evaluated 1100/5375
+evaluated 1150/5375
+evaluated 1200/5375
+evaluated 1250/5375
+evaluated 1300/5375
+evaluated 1350/5375
+evaluated 1400/5375
+evaluated 1450/5375
+evaluated 1500/5375
+evaluated 1550/5375
+evaluated 1600/5375
+evaluated 1650/5375
+evaluated 1700/5375
+evaluated 1750/5375
+evaluated 1800/5375
+evaluated 1850/5375
+evaluated 1900/5375
+evaluated 1950/5375
+evaluated 2000/5375
+evaluated 2050/5375
+evaluated 2100/5375
+evaluated 2150/5375
+evaluated 2200/5375
+evaluated 2250/5375
+evaluated 2300/5375
+evaluated 2350/5375
+evaluated 2400/5375
+evaluated 2450/5375
+evaluated 2500/5375
+evaluated 2550/5375
+evaluated 2600/5375
+evaluated 2650/5375
+evaluated 2700/5375
+evaluated 2750/5375
+evaluated 2800/5375
+evaluated 2850/5375
+evaluated 2900/5375
+evaluated 2950/5375
+evaluated 3000/5375
+evaluated 3050/5375
+evaluated 3100/5375
+evaluated 3150/5375
+evaluated 3200/5375
+evaluated 3250/5375
+evaluated 3300/5375
+evaluated 3350/5375
+evaluated 3400/5375
+evaluated 3450/5375
+evaluated 3500/5375
+evaluated 3550/5375
+evaluated 3600/5375
+evaluated 3650/5375
+evaluated 3700/5375
+evaluated 3750/5375
+evaluated 3800/5375
+evaluated 3850/5375
+evaluated 3900/5375
+evaluated 3950/5375
+evaluated 4000/5375
+evaluated 4050/5375
+evaluated 4100/5375
+evaluated 4150/5375
+evaluated 4200/5375
+evaluated 4250/5375
+evaluated 4300/5375
+evaluated 4350/5375
+evaluated 4400/5375
+evaluated 4450/5375
+evaluated 4500/5375
+evaluated 4550/5375
+evaluated 4600/5375
+evaluated 4650/5375
+evaluated 4700/5375
+evaluated 4750/5375
+evaluated 4800/5375
+evaluated 4850/5375
+evaluated 4900/5375
+evaluated 4950/5375
+evaluated 5000/5375
+evaluated 5050/5375
+evaluated 5100/5375
+evaluated 5150/5375
+evaluated 5200/5375
+evaluated 5250/5375
+evaluated 5300/5375
+evaluated 5350/5375
+test: 5375 records in 292.2s; raw acc 0.8586046511627907, calibrated 0.8586046511627907
+=== 02:40:38 done

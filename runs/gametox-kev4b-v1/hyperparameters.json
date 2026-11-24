@@ -1,0 +1,89 @@
+{
+  "experiment": "gametox-kev4b-v1",
+  "started": "2026-11-08 23:51:11 UTC",
+  "init_from": "jaredpalmer/kev-4b",
+  "init_resolved": "/home/ubuntu/.cache/huggingface/hub/models--jaredpalmer--kev-4b/snapshots/6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+  "architecture (fixed by init_from)": {
+    "base": "Qwen/Qwen3.5-4B-Base",
+    "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+    "lora_rank": 16,
+    "lora_targets": "all",
+    "head_dim": 256,
+    "option_isolation": false,
+    "special_embeddings": false,
+    "weights_dtype": "fp32",
+    "init_temperature": 2.406050072164233
+  },
+  "training": {
+    "epochs": 1,
+    "lr": 2e-05,
+    "head_lr": 2e-05,
+    "batch": 2,
+    "accum": 4,
+    "effective_batch": 8,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "lr_schedule": "OneCycleLR (10% warmup, cosine decay)",
+    "grad_clip_norm": 1.0,
+    "dtype": "bf16 autocast",
+    "gradient_checkpointing": true,
+    "seed": 0,
+    "replay_records": 2000,
+    "replay_suite": "evals/v7/decision-v7",
+    "p_none_pair": 0.25,
+    "loss": "cross-entropy (no focal, smoothing or Brier term)",
+    "max_steps": null
+  },
+  "init_checkpoint_own_args": {
+    "lr": 2e-05,
+    "batch": 2,
+    "accum": 4,
+    "epochs": 1,
+    "checkpointing": 1,
+    "p_none_pair": 0.25
+  },
+  "validation": {
+    "data": "/home/ubuntu/kev_data/development.jsonl",
+    "every_steps": 250,
+    "also": "before the first and after the last step"
+  },
+  "data": {
+    "train": {
+      "path": "/home/ubuntu/kev_data/train.jsonl",
+      "records": 28100,
+      "sha256": "8dc721cbbbcba5a6ddb1679d952fa50c95c6ae9e75b2d6cb7629d7e35182e900"
+    },
+    "calibration": {
+      "path": "/home/ubuntu/kev_data/calibration.jsonl",
+      "records": 2684,
+      "sha256": "94a263575ee60c64e9771e16e2a0d34171b65dba0bdee3c01e046204e29a1597"
+    },
+    "development": {
+      "path": "/home/ubuntu/kev_data/development.jsonl",
+      "records": 2683,
+      "sha256": "63d6622b984bfbe06637e0beec1437e164362133e3239a9a8a2a7b2cb262ae93"
+    },
+    "test": {
+      "path": "/home/ubuntu/kev_data/test.jsonl",
+      "records": 5375,
+      "sha256": "439efc2710f62355ae6da580f697734f098580c9a9807d0c13164a51a0e35c6f"
+    }
+  },
+  "environment": {
+    "kev_commit": "2074cc44256200bb37540103fa4572901faa10f3",
+    "kev_local_changes": "kev/train.py | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++++++--\n 1 file changed, 54 insertions(+), 2 deletions(-)",
+    "python": "3.13.18",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.21.0",
+    "flash-linear-attention": "0.5.2",
+    "triton": "3.7.1",
+    "causal-conv1d": "1.7.0",
+    "gpu": "NVIDIA L40S",
+    "instance": "g6e.xlarge"
+  },
+  "command": "/home/ubuntu/kev/.venv/bin/python -m kev.train --data /home/ubuntu/kev_data/train.jsonl --init_from jaredpalmer/kev-4b --out /home/ubuntu/runs/gametox-kev4b-v1/checkpoint --device cuda --dtype bf16 --checkpointing 1 --base Qwen/Qwen3.5-4B-Base --lora 16 --head_dim 256 --lora_targets all --option_isolation 0 --special_embeddings 0 --weights_dtype fp32 --epochs 1 --lr 2e-05 --batch 2 --accum 4 --weight_decay 0.01 --seed 0 --p_none_pair 0.25 --eval_data /home/ubuntu/kev_data/development.jsonl --eval_every_steps 250 --base_revision 1001bb4d826a52d1f399e183466143f4da7b741b --suite evals/v7/decision-v7 --replay 2000",
+  "finished": "2026-11-09 01:55:14 UTC",
+  "train_wall_seconds": 7442.6,
+  "exit_code": 0
+}

@@ -1,0 +1,10 @@
+
+# model weights go to Hugging Face (adapter is over GitHub's 100 MB limit)
+runs/*/checkpoint/*.safetensors
+runs/*/checkpoint/*.pt
+runs/*/checkpoint/tokenizer.json
+# duplicates and live-sync leftovers
+raw_data.zip
+runs/*/live/
+runs/*/DONE
+.DS_Store

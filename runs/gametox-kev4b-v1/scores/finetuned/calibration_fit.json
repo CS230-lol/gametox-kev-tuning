@@ -1,0 +1,7 @@
+{
+  "temperature": 1.5157165665103978,
+  "method": "min NLL over raw logits, micro (kev.metrics.fit_temperature)",
+  "records": 2684,
+  "nll_raw": 0.23722190548958227,
+  "nll_calibrated": 0.2087784472676811
+}
